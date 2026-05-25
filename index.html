@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Cones Factory — Unit Economics & Financial Growth Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Inter+Tight:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#1a1a1a;--paper:#f4efe6;--paper-warm:#efe7d6;--paper-dark:#e8dec9;
+  --burn:#b5421c;--burn-deep:#8c2f12;--leaf:#3c4a2d;
+  --ash:#6e665a;--line:rgba(42,37,32,.15);
+  --green:#2d6a4f;--green-bg:#e8f4ee;
+  --amber:#92610f;--amber-bg:#fdf3d7;
+  --red:#8c2f12;--red-bg:#fde8e4;
+  --blue:#1a4a7a;--blue-bg:#e4edf8;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{background:var(--paper);color:var(--ink);font-family:"Inter Tight",sans-serif;line-height:1.55;font-feature-settings:"ss01","cv11";}
+body{background-image:radial-gradient(circle at 8% 12%,rgba(181,66,28,.04) 0%,transparent 35%),radial-gradient(circle at 88% 88%,rgba(60,74,45,.05) 0%,transparent 40%);}
+
+.deck{max-width:1240px;margin:0 auto;padding:0 40px;}
+.slide{min-height:100vh;padding:72px 0 96px;border-bottom:1px solid rgba(42,37,32,.1);position:relative;}
+.slide:last-child{border-bottom:none;}
+.slide-num{position:absolute;top:28px;right:0;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;color:var(--ash);opacity:.5;}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--burn);margin-bottom:14px;}
+.title{font-family:"Fraunces",serif;font-size:clamp(26px,3.2vw,44px);line-height:1.12;letter-spacing:-.02em;font-weight:700;margin-bottom:16px;}
+.title em{font-style:italic;color:var(--burn);}
+.display{font-family:"Fraunces",serif;font-size:clamp(38px,5.2vw,68px);line-height:1.06;letter-spacing:-.025em;font-weight:900;}
+.display em{font-style:italic;color:var(--burn);}
+.lead{font-size:16px;line-height:1.65;color:#2a2520;max-width:82ch;}
+.sub{font-family:"Fraunces",serif;font-size:18px;font-weight:600;margin-bottom:8px;letter-spacing:-.01em;}
+h4{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ash);margin-bottom:10px;}
+.rule{height:1px;background:var(--line);margin-bottom:20px;}
+p{margin-bottom:12px;}
+ul,ol{padding-left:22px;}
+li{margin-bottom:6px;font-size:14.5px;line-height:1.6;}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:32px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+
+.stat .label{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ash);margin-bottom:7px;}
+.stat .value{font-family:"Fraunces",serif;font-size:clamp(26px,2.8vw,40px);line-height:1;font-weight:700;margin-bottom:7px;}
+.stat .value em{font-style:italic;color:var(--burn);}
+.stat .caption{font-size:12.5px;color:var(--ash);line-height:1.5;}
+
+.card{background:var(--paper-warm);border:1px solid var(--line);border-radius:3px;padding:24px;}
+.card-green{border-left:3px solid var(--green);background:var(--green-bg);}
+.card-amber{border-left:3px solid var(--amber);background:var(--amber-bg);}
+.card-red{border-left:3px solid var(--red);background:var(--red-bg);}
+.card-blue{border-left:3px solid var(--blue);background:var(--blue-bg);}
+
+.callout{background:var(--paper-warm);border-left:3px solid var(--burn);padding:18px 22px;border-radius:0 3px 3px 0;margin:22px 0;}
+.callout p{margin-bottom:0;font-size:14.5px;}
+.callout.green{border-left-color:var(--green);background:var(--green-bg);}
+.callout.amber{border-left-color:var(--amber);background:var(--amber-bg);}
+.callout.red{border-left-color:var(--red);background:var(--red-bg);}
+
+.pill{display:inline-block;padding:2px 8px;border-radius:2px;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;}
+.pill-green{background:var(--green-bg);color:var(--green);}
+.pill-amber{background:var(--amber-bg);color:var(--amber);}
+.pill-red{background:var(--red-bg);color:var(--red);}
+.pill-blue{background:var(--blue-bg);color:var(--blue);}
+.pill-ghost{background:var(--paper-dark);color:var(--ash);}
+
+/* ── tables ── */
+table{width:100%;border-collapse:collapse;font-size:12px;margin:16px 0;}
+thead th{
+  font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ash);padding:9px 10px;border-bottom:2px solid var(--line);
+  text-align:left;background:var(--paper-dark);
+}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4;}
+tr:last-child td{border-bottom:none;}
+td.r{text-align:right;font-family:"JetBrains Mono",monospace;font-size:11.5px;}
+th.r{text-align:right;}
+td.m{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ash);}
+td.g{color:var(--green);font-weight:600;}
+td.a{color:var(--amber);font-weight:600;}
+td.rd{color:var(--red);font-weight:600;}
+td.b{font-weight:700;}
+tr.hi{background:var(--paper-dark);}
+tr.tr{background:var(--paper-dark);font-weight:700;}
+tr.tr td{border-top:2px solid var(--line);}
+tr.rep{background:#fef6f3;}
+
+.section-hdr{display:flex;gap:20px;align-items:baseline;margin-bottom:36px;}
+.section-num{font-family:"Fraunces",serif;font-size:64px;line-height:1;color:var(--paper-dark);font-weight:900;flex-shrink:0;}
+
+.ornament{display:flex;align-items:center;gap:14px;margin:32px 0;}
+.ornament .line{flex:1;height:1px;background:var(--line);}
+.ornament .mark{font-size:11px;color:var(--ash);letter-spacing:.1em;white-space:nowrap;}
+
+.bar-row{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.bar-label{width:150px;font-size:11.5px;font-weight:600;color:var(--ash);flex-shrink:0;}
+.bar-track{flex:1;height:9px;background:var(--paper-dark);border-radius:2px;position:relative;}
+.bar-fill{height:100%;border-radius:2px;background:var(--burn);position:absolute;left:0;top:0;}
+.bar-fill.g{background:var(--green);}
+.bar-fill.r{background:var(--red);}
+.bar-fill.a{background:var(--amber);}
+.bar-amount{width:100px;font-family:"JetBrains Mono",monospace;font-size:11px;text-align:right;flex-shrink:0;}
+
+.tl{border-left:2px solid var(--line);padding-left:28px;margin:28px 0;}
+.tl-item{position:relative;margin-bottom:28px;}
+.tl-item::before{content:'';position:absolute;left:-36px;top:5px;width:9px;height:9px;background:var(--burn);border-radius:50%;}
+.tl-week{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--burn);margin-bottom:5px;}
+
+.fn{font-size:11.5px;color:var(--ash);margin-top:24px;padding-top:16px;border-top:1px solid var(--line);line-height:1.7;}
+
+.cover-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:60px;padding-top:24px;border-top:1px solid var(--line);}
+.cover-meta .label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ash);margin-bottom:4px;}
+.cover-meta .val{font-size:14px;font-weight:600;}
+
+.an{font-size:12px;background:#fef9f4;border-left:3px solid var(--amber);padding:10px 14px;border-radius:0 2px 2px 0;margin-top:10px;line-height:1.6;}
+.an strong{color:var(--amber);}
+
+/* COGS breakdown box */
+.cogs-box{background:var(--paper-dark);border:1px solid var(--line);border-radius:3px;padding:14px 18px;font-size:12px;line-height:1.9;font-family:"JetBrains Mono",monospace;}
+.cogs-box .row{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:3px 0;}
+.cogs-box .row:last-child{border-bottom:none;font-weight:700;}
+
+@media print{.deck{padding:0 24px;}.slide{min-height:auto;padding:48px 0 60px;}}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- ═══════════ COVER ═══════════ -->
+<section class="slide" style="padding-top:80px;">
+  <div class="slide-num">00</div>
+  <div class="eyebrow">Unit Economics · Financial Model · Amazon US · May 2026</div>
+  <h1 class="display">The Cones Factory<br/><em>Financial</em><br/>Growth Plan</h1>
+  <p class="lead" style="margin-top:22px;max-width:64ch;">A numbers-first plan built from actual per-cone COGS and live Amazon fee data. Every SKU is modelled at unit level. Projections use family-level weighted averages, clearly labelled.</p>
+  <div class="cover-meta">
+    <div><div class="label">Prepared for</div><div class="val">The Cones Factory · Eshan Sett</div></div>
+    <div><div class="label">Data sources</div><div class="val">Amazon_SKU_COGS.xlsx · Live Seller Central</div></div>
+    <div><div class="label">Marketplace</div><div class="val">Amazon US · FBA only</div></div>
+    <div><div class="label">COGS basis</div><div class="val">Per cone × pack size = per unit</div></div>
+  </div>
+</section>
+
+<!-- ═══════════ 01 — HOW COGS WORKS ═══════════ -->
+<section class="slide">
+  <div class="slide-num">01</div>
+  <div class="section-hdr">
+    <div class="section-num">01</div>
+    <div>
+      <div class="eyebrow">COGS Methodology</div>
+      <h2 class="title">How COGS is calculated <em>at unit level.</em></h2>
+    </div>
+  </div>
+
+  <p class="lead">The COGS sheet stores cost per individual cone — not per sellable unit. To get the cost of one sellable unit (what Amazon ships and you get revenue for), we multiply by pack size. This section shows the formula clearly so it can be verified at any time.</p>
+
+  <div class="grid-2" style="margin-top:36px;gap:40px;">
+    <div>
+      <h4>The formula</h4>
+      <div class="rule"></div>
+      <div class="cogs-box">
+        <div class="row"><span>Total COGS (USD) column in sheet</span><span>= cost per 1 cone</span></div>
+        <div class="row"><span>× Pack size (No. of Micro Units)</span><span>= cones in the sellable unit</span></div>
+        <div class="row"><span>= COGS per sellable unit</span><span>= what we use in all tables</span></div>
+      </div>
+      <div class="cogs-box" style="margin-top:12px;">
+        <div class="row"><span>Example: HPL-FG-20080 (800-pack)</span><span></span></div>
+        <div class="row"><span>COGS per cone</span><span>$0.036165</span></div>
+        <div class="row"><span>Pack size</span><span>800 cones</span></div>
+        <div class="row"><span>COGS per sellable unit</span><span>$28.93</span></div>
+      </div>
+      <div class="cogs-box" style="margin-top:12px;">
+        <div class="row"><span>Example: HPL-FG-23009 (Glass Tip 150-pack)</span><span></span></div>
+        <div class="row"><span>COGS per cone</span><span>$0.139081</span></div>
+        <div class="row"><span>Pack size</span><span>150 cones</span></div>
+        <div class="row"><span>COGS per sellable unit</span><span>$20.86</span></div>
+      </div>
+    </div>
+    <div>
+      <h4>Why COGS appears "high" in the P&L</h4>
+      <div class="rule"></div>
+      <p style="font-size:14px;">The sheet shows $0.04 per cone. When you sell a pack of 800, you are selling 800 cones — so the COGS for that one transaction is $0.04 × 800 = $28.93. That is the correct cost to account against the $72 sale price.</p>
+      <p style="font-size:14px;margin-top:10px;">A sanity check confirms this is right: if the total COGS for an 800-pack were $0.04 (ignoring pack size), the margin would be 74.8% on a commodity manufactured product sold through Amazon — which is not realistic. At $28.93 per unit, the margin is 34.7%, which is consistent with physical goods in this category.</p>
+      <div class="callout green" style="margin-top:16px;">
+        <p style="font-size:13.5px;"><strong>What you see in the sheet vs what we use:</strong><br/>Sheet column = cost per single cone (e.g. $0.04)<br/>All tables in this document = cost per sellable unit (e.g. $28.93 for 800-pack)<br/>The COGS per cone column is also shown in every table for reference and verification.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 02 — EXECUTIVE SUMMARY ═══════════ -->
+<section class="slide">
+  <div class="slide-num">02</div>
+  <div class="section-hdr">
+    <div class="section-num">02</div>
+    <div>
+      <div class="eyebrow">Executive Summary</div>
+      <h2 class="title">The financial picture, <em>before the strategy.</em></h2>
+    </div>
+  </div>
+
+  <div class="grid-4">
+    <div class="stat">
+      <div class="label">Active SKUs</div>
+      <div class="value"><em>44</em></div>
+      <div class="caption">6 product families · 5 parent ASINs</div>
+    </div>
+    <div class="stat">
+      <div class="label">Margin range</div>
+      <div class="value"><em>23–62%</em></div>
+      <div class="caption">Gross margin after COGS per unit + all Amazon fees</div>
+    </div>
+    <div class="stat">
+      <div class="label">Strongest SKU</div>
+      <div class="value"><em>$74.45</em></div>
+      <div class="caption">Net per unit · Glass Tip 150-pack · 62% gross margin</div>
+    </div>
+    <div class="stat">
+      <div class="label">Loss-making SKUs</div>
+      <div class="value"><em>3</em></div>
+      <div class="caption">70mm at $4.50 · −$1.20 to −$1.28 net/unit</div>
+    </div>
+  </div>
+
+  <div class="ornament"><div class="line"></div><span class="mark">three things the numbers say</span><div class="line"></div></div>
+  <div class="grid-3">
+    <div class="card card-green">
+      <div class="sub">Glass Tip and Brown Hemp Bulk carry the brand.</div>
+      <p style="font-size:13.5px;">Glass Tip: $74.45 net per unit. Brown Hemp Bulk 800/900-pack: $70.71–$80.46 net per unit. At current inventory, just 26–29 units/month of these two families covers the entire $2,040/month fixed cost. These are the financial engine — protect their inventory first.</p>
+    </div>
+    <div class="card card-amber">
+      <div class="sub">50-pack margins are thin but viable if repriced.</div>
+      <p style="font-size:13.5px;">At $11.99, the 50-pack earns $3.64–$3.93 net per unit (30–33%). Repricing to $13.99 adds $1.70/unit — at 200 units/month that is $340/month of additional net profit with no additional effort. The Brown Hemp variants already at $14.99 earn $4.96–$5.44 per unit (33–36%) and should hold their price.</p>
+    </div>
+    <div class="card card-red">
+      <div class="sub">3 SKUs are currently selling at a loss.</div>
+      <p style="font-size:13.5px;">HPL-FG-22076, 22077, 22078 (70mm at $4.50) generate −$1.20 to −$1.28 net per unit. All three are out of stock — fortunate. Do not send any inventory until repriced to $9.99. Each unit sold at $4.50 costs the brand ~$1.25 in cash.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 03 — FULL SKU TABLE ═══════════ -->
+<section class="slide">
+  <div class="slide-num">03</div>
+  <div class="section-hdr">
+    <div class="section-num">03</div>
+    <div>
+      <div class="eyebrow">SKU-Level Unit Economics — All 44 SKUs</div>
+      <h2 class="title">Every SKU. Per-cone COGS shown. <em>Per-unit P&L.</em></h2>
+    </div>
+  </div>
+  <p class="lead">COGS/cone = Total COGS (USD) from sheet. COGS/unit = COGS/cone × pack size. Net/unit = Price − COGS/unit − Total Amazon fees. All prices from live Seller Central.</p>
+
+  <!-- GLASS TIP -->
+  <h4 style="margin-top:32px;">GLASS TIP · Parent B0GXC3V9GK · 150-pack · $120.00 · <span style="color:var(--green)">62.0% margin</span></h4>
+  <div class="rule"></div>
+  <table>
+    <thead>
+      <tr>
+        <th>SKU</th><th>ASIN</th><th>Description</th><th class="r">Pack</th>
+        <th class="r">Price</th><th class="r">COGS/cone</th><th class="r">COGS/unit</th>
+        <th class="r">Ref. Fee</th><th class="r">FBA Fee</th><th class="r">Stor+Inb</th>
+        <th class="r">Net/unit</th><th class="r">Margin</th><th class="r">Inv</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="m">HPL-FG-23009</td><td class="m">B0GS956HRT</td><td>70mm 11mm glass tip</td><td class="r">150</td><td class="r">$120.00</td><td class="r">$0.1391</td><td class="r">$20.86</td><td class="r">$18.00</td><td class="r">$6.03</td><td class="r">$0.66</td><td class="r g">$74.45</td><td class="r g">62.0%</td><td class="r">15</td></tr>
+      <tr><td class="m">HPL-FG-23006</td><td class="m">B0GS8Y9D45</td><td>70mm 9mm glass tip</td><td class="r">150</td><td class="r">$120.00</td><td class="r">$0.1391</td><td class="r">$20.86</td><td class="r">$18.00</td><td class="r">$6.03</td><td class="r">$0.66</td><td class="r g">$74.45</td><td class="r g">62.0%</td><td class="r">15</td></tr>
+      <tr><td class="m">HPL-FG-23008</td><td class="m">B0GS8W2R5C</td><td>84mm 11mm glass tip</td><td class="r">150</td><td class="r">$120.00</td><td class="r">$0.1391</td><td class="r">$20.86</td><td class="r">$18.00</td><td class="r">$6.03</td><td class="r">$0.66</td><td class="r g">$74.45</td><td class="r g">62.0%</td><td class="r">15</td></tr>
+      <tr><td class="m">HPL-FG-20936</td><td class="m">B0GS92HBQ5</td><td>84mm 9mm glass tip</td><td class="r">150</td><td class="r">$120.00</td><td class="r">$0.1391</td><td class="r">$20.86</td><td class="r">$18.00</td><td class="r">$6.03</td><td class="r">$0.66</td><td class="r g">$74.45</td><td class="r g">62.0%</td><td class="r">15</td></tr>
+      <tr><td class="m">HPL-FG-23007</td><td class="m">B0GS97BPHR</td><td>98mm 11mm glass tip</td><td class="r">150</td><td class="r">$120.00</td><td class="r">$0.1391</td><td class="r">$20.86</td><td class="r">$18.00</td><td class="r">$6.03</td><td class="r">$0.66</td><td class="r g">$74.45</td><td class="r g">62.0%</td><td class="r">15</td></tr>
+      <tr><td class="m">HPL-FG-23005</td><td class="m">B0GS8Y95Y9</td><td>98mm 9mm glass tip</td><td class="r">150</td><td class="r">$120.00</td><td class="r">$0.1391</td><td class="r">$20.86</td><td class="r">$18.00</td><td class="r">$6.03</td><td class="r">$0.66</td><td class="r g">$74.45</td><td class="r g">62.0%</td><td class="r">15</td></tr>
+      <tr><td class="m">HPL-FG-20949</td><td class="m">B0GS8QHQXC</td><td>109mm 11mm glass tip</td><td class="r">150</td><td class="r">$120.00</td><td class="r">$0.1391</td><td class="r">$20.86</td><td class="r">$18.00</td><td class="r">$6.03</td><td class="r">$0.66</td><td class="r g">$74.45</td><td class="r g">62.0%</td><td class="r">15</td></tr>
+      <tr><td class="m">HPL-FG-20454</td><td class="m">B0GS8MLBN8</td><td>109mm 9mm glass tip</td><td class="r">150</td><td class="r">$120.00</td><td class="r">$0.1391</td><td class="r">$20.86</td><td class="r">$18.00</td><td class="r">$6.03</td><td class="r">$0.66</td><td class="r g">$74.45</td><td class="r g">62.0%</td><td class="r">15</td></tr>
+    </tbody>
+  </table>
+
+  <!-- UNFLAVOR BULK -->
+  <h4 style="margin-top:24px;">UNFLAVOR BULK · Parent B0H2BPGVRK · 800 / 900-pack</h4>
+  <div class="rule"></div>
+  <table>
+    <thead>
+      <tr><th>SKU</th><th>ASIN</th><th>Description</th><th class="r">Pack</th><th class="r">Price</th><th class="r">COGS/cone</th><th class="r">COGS/unit</th><th class="r">Ref. Fee</th><th class="r">FBA Fee</th><th class="r">Stor+Inb</th><th class="r">Net/unit</th><th class="r">Margin</th><th class="r">Inv</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="m">HPL-FG-20178</td><td class="m">B0GS91X3R8</td><td>84mm Brown Hemp 900pk</td><td class="r">900</td><td class="r">$162.90</td><td class="r">$0.0563</td><td class="r">$50.70</td><td class="r">$24.44</td><td class="r">$6.58</td><td class="r">$0.72</td><td class="r g">$80.46</td><td class="r g">49.4%</td><td class="r">16</td></tr>
+      <tr><td class="m">HPL-FG-20821</td><td class="m">B0GS8YL6F7</td><td>98mm Brown Hemp 800pk</td><td class="r">800</td><td class="r">$144.80</td><td class="r">$0.0563</td><td class="r">$45.07</td><td class="r">$21.72</td><td class="r">$6.58</td><td class="r">$0.72</td><td class="r g">$70.71</td><td class="r g">48.8%</td><td class="r">20</td></tr>
+      <tr><td class="m">HPL-FG-20139</td><td class="m">B0GS92B8XV</td><td>109mm Brown Hemp 800pk</td><td class="r">800</td><td class="r">$144.80</td><td class="r">$0.0563</td><td class="r">$45.07</td><td class="r">$21.72</td><td class="r">$6.58</td><td class="r">$0.72</td><td class="r g">$70.71</td><td class="r g">48.8%</td><td class="r">20</td></tr>
+      <tr><td class="m">HPL-FG-20124</td><td class="m">B0GS94DXW3</td><td>84mm French White 900pk</td><td class="r">900</td><td class="r">$81.00</td><td class="r">$0.0362</td><td class="r">$32.55</td><td class="r">$12.15</td><td class="r">$6.58</td><td class="r">$0.72</td><td class="r">$29.00</td><td class="r">35.8%</td><td class="r a">13 ⚠</td></tr>
+      <tr><td class="m">HPL-FG-20125</td><td class="m">B0GS928LQD</td><td>84mm Unrefined 900pk</td><td class="r">900</td><td class="r">$81.00</td><td class="r">$0.0365</td><td class="r">$32.84</td><td class="r">$12.15</td><td class="r">$6.58</td><td class="r">$0.72</td><td class="r">$28.71</td><td class="r">35.4%</td><td class="r a">14 ⚠</td></tr>
+      <tr><td class="m">HPL-FG-20127</td><td class="m">B0GS95BZRT</td><td>84mm Organic Hemp 900pk</td><td class="r">900</td><td class="r">$81.00</td><td class="r">$0.0373</td><td class="r">$33.59</td><td class="r">$12.15</td><td class="r">$6.58</td><td class="r">$0.72</td><td class="r">$27.96</td><td class="r">34.5%</td><td class="r">19</td></tr>
+      <tr><td class="m">HPL-FG-20105</td><td class="m">B0GS8YVW3K</td><td>98mm French White 800pk</td><td class="r">800</td><td class="r">$72.00</td><td class="r">$0.0362</td><td class="r">$28.93</td><td class="r">$10.80</td><td class="r">$6.58</td><td class="r">$0.72</td><td class="r">$24.97</td><td class="r">34.7%</td><td class="r">20</td></tr>
+      <tr><td class="m">HPL-FG-20118</td><td class="m">B0GS8YFDLC</td><td>98mm Unrefined 800pk</td><td class="r">800</td><td class="r">$72.00</td><td class="r">$0.0365</td><td class="r">$29.19</td><td class="r">$10.80</td><td class="r">$6.58</td><td class="r">$0.72</td><td class="r">$24.71</td><td class="r">34.3%</td><td class="r">20</td></tr>
+      <tr><td class="m">HPL-FG-20080</td><td class="m">B0GS8VVJK9</td><td>109mm French White 800pk</td><td class="r">800</td><td class="r">$72.00</td><td class="r">$0.0362</td><td class="r">$28.93</td><td class="r">$10.80</td><td class="r">$6.58</td><td class="r">$0.72</td><td class="r">$24.97</td><td class="r">34.7%</td><td class="r a">14 ⚠</td></tr>
+      <tr><td class="m">HPL-FG-20081</td><td class="m">B0GS8SYLF7</td><td>109mm Unrefined 800pk</td><td class="r">800</td><td class="r">$72.00</td><td class="r">$0.0365</td><td class="r">$29.19</td><td class="r">$10.80</td><td class="r">$6.58</td><td class="r">$0.72</td><td class="r">$24.71</td><td class="r">34.3%</td><td class="r">20</td></tr>
+      <tr><td class="m">HPL-FG-20119</td><td class="m">B0GS92MH2Z</td><td>98mm Organic Hemp 800pk</td><td class="r">800</td><td class="r">$72.00</td><td class="r">$0.0373</td><td class="r">$29.86</td><td class="r">$10.80</td><td class="r">$6.58</td><td class="r">$0.72</td><td class="r">$24.04</td><td class="r">33.4%</td><td class="r rd">4 ⚠</td></tr>
+      <tr><td class="m">HPL-FG-20086</td><td class="m">B0GPQYV9JW</td><td>109mm Organic Hemp 800pk</td><td class="r">800</td><td class="r">$72.00</td><td class="r">$0.0373</td><td class="r">$29.86</td><td class="r">$10.80</td><td class="r">$6.58</td><td class="r">$0.72</td><td class="r">$24.04</td><td class="r">33.4%</td><td class="r a">9 ⚠</td></tr>
+    </tbody>
+  </table>
+
+  <!-- FLAVOR BIG PACK -->
+  <h4 style="margin-top:24px;">FLAVOR BIG PACK · Parent B0H1DMD8DH · 800 / 900-pack</h4>
+  <div class="rule"></div>
+  <table>
+    <thead>
+      <tr><th>SKU</th><th>ASIN</th><th>Description</th><th class="r">Pack</th><th class="r">Price</th><th class="r">COGS/cone</th><th class="r">COGS/unit</th><th class="r">Ref. Fee</th><th class="r">FBA Fee</th><th class="r">Stor+Inb</th><th class="r">Net/unit</th><th class="r">Margin</th><th class="r">Inv</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="m">HPL-FG-20158</td><td class="m">B0GS92CD2W</td><td>84mm French White 900pk · Hybrid</td><td class="r">900</td><td class="r">$93.60</td><td class="r">$0.0362</td><td class="r">$32.60</td><td class="r">$14.04</td><td class="r">$6.58</td><td class="r">$0.72</td><td class="r g">$39.66</td><td class="r g">42.4%</td><td class="r rd">8 ⚠</td></tr>
+      <tr><td class="m">HPL-FG-20156</td><td class="m">B0GS8Z9JMG</td><td>84mm French White 900pk · Sativa</td><td class="r">900</td><td class="r">$93.60</td><td class="r">$0.0362</td><td class="r">$32.60</td><td class="r">$14.04</td><td class="r">$6.58</td><td class="r">$0.72</td><td class="r g">$39.66</td><td class="r g">42.4%</td><td class="r rd">8 ⚠</td></tr>
+      <tr><td class="m">HPL-FG-20157</td><td class="m">B0GS8QFG97</td><td>84mm French White 900pk · Indica</td><td class="r">900</td><td class="r">$93.60</td><td class="r">$0.0362</td><td class="r">$32.60</td><td class="r">$14.04</td><td class="r">$6.58</td><td class="r">$0.72</td><td class="r g">$39.66</td><td class="r g">42.4%</td><td class="r a">14</td></tr>
+      <tr><td class="m">HPL-FG-20462</td><td class="m">B0GS8WRYCX</td><td>109mm French White 800pk · Hybrid</td><td class="r">800</td><td class="r">$83.20</td><td class="r">$0.0362</td><td class="r">$28.98</td><td class="r">$12.48</td><td class="r">$6.58</td><td class="r">$0.72</td><td class="r g">$34.44</td><td class="r g">41.4%</td><td class="r">15</td></tr>
+      <tr><td class="m">HPL-FG-20460</td><td class="m">B0GS98FLJK</td><td>109mm French White 800pk · Sativa</td><td class="r">800</td><td class="r">$83.20</td><td class="r">$0.0362</td><td class="r">$28.98</td><td class="r">$12.48</td><td class="r">$6.58</td><td class="r">$0.72</td><td class="r g">$34.44</td><td class="r g">41.4%</td><td class="r a">14</td></tr>
+      <tr class="rep"><td class="m">HPL-FG-20461</td><td class="m">B0GS8QSZT3</td><td>109mm French White 800pk · Indica</td><td class="r">800</td><td class="r a">$72.00</td><td class="r">$0.0362</td><td class="r">$28.98</td><td class="r">$10.80</td><td class="r">$6.58</td><td class="r">$0.72</td><td class="r a">$24.92</td><td class="r a">34.6%</td><td class="r a">14</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:11.5px;color:var(--amber);margin-top:-6px;">↑ HPL-FG-20461 priced at $72 vs sibling SKUs at $83.20 — pricing inconsistency, should be $83.20</p>
+
+  <!-- UNFLAVOR 50PK -->
+  <h4 style="margin-top:24px;">UNFLAVOR 50-PACK · Parent B0H2BMT2WK</h4>
+  <div class="rule"></div>
+  <table>
+    <thead>
+      <tr><th>SKU</th><th>ASIN</th><th>Description</th><th class="r">Pack</th><th class="r">Price</th><th class="r">COGS/cone</th><th class="r">COGS/unit</th><th class="r">Ref. Fee</th><th class="r">FBA Fee</th><th class="r">Stor+Inb</th><th class="r">Net/unit</th><th class="r">Margin</th><th class="r">Inv</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="m">HPL-FG-20983</td><td class="m">B0GS8YZR5K</td><td>109mm Brown Hemp 50pk</td><td class="r">50</td><td class="r">$14.99</td><td class="r">$0.0611</td><td class="r">$3.06</td><td class="r">$2.25</td><td class="r">$3.86</td><td class="r">$0.38</td><td class="r">$5.44</td><td class="r">36.3%</td><td class="r">90</td></tr>
+      <tr><td class="m">HPL-FG-23012</td><td class="m">B0GS8QFRPT</td><td>98mm Brown Hemp 50pk</td><td class="r">50</td><td class="r">$14.99</td><td class="r">$0.0611</td><td class="r">$3.06</td><td class="r">$2.25</td><td class="r">$4.09</td><td class="r">$0.38</td><td class="r">$5.21</td><td class="r">34.8%</td><td class="r">87</td></tr>
+      <tr><td class="m">HPL-FG-23013</td><td class="m">B0GS94GFHT</td><td>84mm Brown Hemp 50pk</td><td class="r">50</td><td class="r">$14.99</td><td class="r">$0.0611</td><td class="r">$3.06</td><td class="r">$2.25</td><td class="r">$4.35</td><td class="r">$0.37</td><td class="r">$4.96</td><td class="r">33.1%</td><td class="r">60</td></tr>
+      <tr><td class="m">HPL-FG-22047</td><td class="m">B0GS8VPMFP</td><td>109mm French White 50pk</td><td class="r">50</td><td class="r">$11.99</td><td class="r">$0.0404</td><td class="r">$2.02</td><td class="r">$1.80</td><td class="r">$3.86</td><td class="r">$0.37</td><td class="r">$3.94</td><td class="r">32.9%</td><td class="r">90</td></tr>
+      <tr><td class="m">HPL-FG-22080</td><td class="m">B0GS94G88Y</td><td>84mm French White 50pk</td><td class="r">50</td><td class="r">$11.99</td><td class="r">$0.0404</td><td class="r">$2.02</td><td class="r">$1.80</td><td class="r">$3.86</td><td class="r">$0.38</td><td class="r">$3.93</td><td class="r">32.8%</td><td class="r">90</td></tr>
+      <tr><td class="m">HPL-FG-22079</td><td class="m">B0GS8T9QX8</td><td>84mm Unrefined 50pk</td><td class="r">50</td><td class="r">$11.99</td><td class="r">$0.0407</td><td class="r">$2.04</td><td class="r">$1.80</td><td class="r">$3.86</td><td class="r">$0.37</td><td class="r">$3.92</td><td class="r">32.7%</td><td class="r">60</td></tr>
+      <tr><td class="m">HPL-FG-22094</td><td class="m">B0GS8QDCLK</td><td>98mm Unrefined 50pk</td><td class="r">50</td><td class="r">$11.99</td><td class="r">$0.0407</td><td class="r">$2.04</td><td class="r">$1.80</td><td class="r">$3.86</td><td class="r">$0.37</td><td class="r">$3.92</td><td class="r">32.7%</td><td class="r">58</td></tr>
+      <tr><td class="m">HPL-FG-20736</td><td class="m">B0GS8QH24Z</td><td>109mm Unrefined 50pk</td><td class="r">50</td><td class="r">$11.99</td><td class="r">$0.0407</td><td class="r">$2.04</td><td class="r">$1.80</td><td class="r">$3.86</td><td class="r">$0.37</td><td class="r">$3.92</td><td class="r">32.7%</td><td class="r">90</td></tr>
+      <tr><td class="m">HPL-FG-22041</td><td class="m">B0GS8BYJ2D</td><td>84mm Organic Hemp 50pk</td><td class="r">50</td><td class="r">$11.99</td><td class="r">$0.0416</td><td class="r">$2.08</td><td class="r">$1.80</td><td class="r">$3.86</td><td class="r">$0.37</td><td class="r">$3.88</td><td class="r">32.4%</td><td class="r">56</td></tr>
+      <tr><td class="m">HPL-FG-20937</td><td class="m">B0GS8Q9C42</td><td>109mm Organic Hemp 50pk</td><td class="r">50</td><td class="r">$11.99</td><td class="r">$0.0416</td><td class="r">$2.08</td><td class="r">$1.80</td><td class="r">$3.86</td><td class="r">$0.37</td><td class="r">$3.88</td><td class="r">32.4%</td><td class="r">60</td></tr>
+      <tr><td class="m">HPL-FG-20857</td><td class="m">B0GS935KLW</td><td>98mm French White 50pk</td><td class="r">50</td><td class="r">$11.99</td><td class="r">$0.0404</td><td class="r">$2.02</td><td class="r">$1.80</td><td class="r">$4.09</td><td class="r">$0.38</td><td class="r">$3.70</td><td class="r">30.9%</td><td class="r">60</td></tr>
+      <tr><td class="m">HPL-FG-23011</td><td class="m">B0GS97RVKY</td><td>98mm Organic Hemp 50pk</td><td class="r">50</td><td class="r">$11.99</td><td class="r">$0.0416</td><td class="r">$2.08</td><td class="r">$1.80</td><td class="r">$4.09</td><td class="r">$0.38</td><td class="r">$3.64</td><td class="r">30.4%</td><td class="r">60</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 70MM + ASSORTED -->
+  <h4 style="margin-top:24px;">70MM (ALL OOS) · Parent B0GXC77ZBD &nbsp;|&nbsp; ASSORTED BOX · Parent B0GXC7N5JP</h4>
+  <div class="rule"></div>
+  <table>
+    <thead>
+      <tr><th>SKU</th><th>ASIN</th><th>Description</th><th class="r">Pack</th><th class="r">Price</th><th class="r">COGS/cone</th><th class="r">COGS/unit</th><th class="r">Ref. Fee</th><th class="r">FBA Fee</th><th class="r">Stor+Inb</th><th class="r">Net/unit</th><th class="r">Margin</th><th class="r">Inv</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+      <tr class="rep"><td class="m">HPL-FG-22076</td><td class="m">B0GS94YTM9</td><td>70mm Organic Hemp 50pk</td><td class="r">50</td><td class="r rd">$4.50</td><td class="r">$0.0416</td><td class="r">$2.08</td><td class="r">$0.30</td><td class="r">$3.01</td><td class="r">$0.37</td><td class="r rd">−$1.26</td><td class="r rd">−28.0%</td><td class="r rd">0</td><td><span class="pill pill-red">→ $9.99</span></td></tr>
+      <tr class="rep"><td class="m">HPL-FG-22077</td><td class="m">B0GS929HBC</td><td>70mm Unrefined 50pk</td><td class="r">50</td><td class="r rd">$4.50</td><td class="r">$0.0407</td><td class="r">$2.04</td><td class="r">$0.36</td><td class="r">$3.01</td><td class="r">$0.37</td><td class="r rd">−$1.28</td><td class="r rd">−28.4%</td><td class="r rd">0</td><td><span class="pill pill-red">→ $9.99</span></td></tr>
+      <tr class="rep"><td class="m">HPL-FG-22078</td><td class="m">B0GS8Q83PS</td><td>70mm French White 50pk</td><td class="r">50</td><td class="r rd">$4.50</td><td class="r">$0.0404</td><td class="r">$2.02</td><td class="r">$0.30</td><td class="r">$3.01</td><td class="r">$0.37</td><td class="r rd">−$1.20</td><td class="r rd">−26.7%</td><td class="r rd">0</td><td><span class="pill pill-red">→ $9.99</span></td></tr>
+      <tr class="rep"><td class="m">HPL-FG-23014</td><td class="m">B0GS9472HV</td><td>70mm Brown Hemp 50pk</td><td class="r">50</td><td class="r a">$9.05</td><td class="r">$0.0611</td><td class="r">$3.06</td><td class="r">$0.30</td><td class="r">$3.01</td><td class="r">$0.37</td><td class="r a">$2.31</td><td class="r a">25.5%</td><td class="r rd">0</td><td><span class="pill pill-amber">→ $9.99</span></td></tr>
+      <tr><td class="m">HPL-FG-20449-</td><td class="m">B0GSVFLQ7H</td><td>Assorted Cones Box 20pk</td><td class="r">20</td><td class="r a">$6.50</td><td class="r">$0.0552</td><td class="r">$1.10</td><td class="r">$0.52</td><td class="r">$3.01</td><td class="r">$0.37</td><td class="r a">$1.50</td><td class="r a">23.1%</td><td class="r">123</td><td><span class="pill pill-amber">→ $8.99</span></td></tr>
+      <tr><td class="m">HPL-FG-22040</td><td class="m">B0GT3ZMC91</td><td>Assorted Tubes Box 10pk</td><td class="r">10</td><td class="r">$9.50</td><td class="r">$0.0198</td><td class="r">$0.20</td><td class="r">$0.76</td><td class="r">$3.24</td><td class="r">$0.38</td><td class="r g">$4.92</td><td class="r g">51.8%</td><td class="r">192</td><td><span class="pill pill-green">Hold</span></td></tr>
+    </tbody>
+  </table>
+  <p class="fn">COGS/cone = Total COGS (USD) column from Amazon_SKU_COGS.xlsx. COGS/unit = COGS/cone × pack size. Stor+Inb = Monthly storage + FBA inbound placement fee. HPL-FG-22047 fees proxied from HPL-FG-20937 (identical spec). ⚠ = inventory below 15 units. OOS = out of stock. All prices from live Seller Central.</p>
+</section>
+
+<!-- ═══════════ 04 — REPRICING ═══════════ -->
+<section class="slide">
+  <div class="slide-num">04</div>
+  <div class="section-hdr">
+    <div class="section-num">04</div>
+    <div>
+      <div class="eyebrow">Repricing Impact — Per Unit</div>
+      <h2 class="title">Five price changes. <em>Per-unit P&L impact.</em></h2>
+    </div>
+  </div>
+  <p class="lead">All five repricing actions are Seller Central price field changes — zero cost, immediate. The impact is calculated at the per-unit level using the same COGS and fee data as the tables above.</p>
+
+  <h4 style="margin-top:32px;">Action 1 — 70mm loss-making SKUs: $4.50 → $9.99 (3 ASINs)</h4>
+  <div class="rule"></div>
+  <table>
+    <thead><tr><th>SKU</th><th>Description</th><th class="r">COGS/unit</th><th class="r">Total Fees</th><th class="r">Net at $4.50</th><th class="r">Net at $9.99</th><th class="r">Swing/unit</th></tr></thead>
+    <tbody>
+      <tr><td class="m">HPL-FG-22076</td><td>70mm Organic Hemp</td><td class="r">$2.08</td><td class="r">$3.68</td><td class="r rd">−$1.26</td><td class="r g">+$3.03</td><td class="r g b">+$4.29</td></tr>
+      <tr><td class="m">HPL-FG-22077</td><td>70mm Unrefined</td><td class="r">$2.04</td><td class="r">$3.74</td><td class="r rd">−$1.28</td><td class="r g">+$3.08</td><td class="r g b">+$4.36</td></tr>
+      <tr><td class="m">HPL-FG-22078</td><td>70mm French White</td><td class="r">$2.02</td><td class="r">$3.68</td><td class="r rd">−$1.20</td><td class="r g">+$3.09</td><td class="r g b">+$4.29</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:12px;color:var(--ash);">Note: at $9.99 the referral fee is $1.50 (15% × $9.99) vs $0.30 at $4.50 — fee increase of $1.20 is fully offset by the $5.49 price increase.</p>
+
+  <h4 style="margin-top:26px;">Action 2 — 70mm Brown Hemp: $9.05 → $9.99 (1 ASIN)</h4>
+  <div class="rule"></div>
+  <table>
+    <thead><tr><th>SKU</th><th>Description</th><th class="r">COGS/unit</th><th class="r">Fees at $9.05</th><th class="r">Fees at $9.99</th><th class="r">Net at $9.05</th><th class="r">Net at $9.99</th><th class="r">Change</th></tr></thead>
+    <tbody>
+      <tr><td class="m">HPL-FG-23014</td><td>70mm Brown Hemp</td><td class="r">$3.06</td><td class="r">$3.68</td><td class="r">$3.82</td><td class="r a">$2.31</td><td class="r a">$3.11</td><td class="r a">+$0.80/unit</td></tr>
+    </tbody>
+  </table>
+  <div class="an">At $9.99 the referral fee increases by $0.14 (from $0.30 at no-price state to $1.50 at $9.99, minus fees already included at $9.05). Net improves from $2.31 to $3.11 per unit — margin rises from 25.5% to 31.1%. Primary reason to reprice: catalogue consistency with all other 70mm SKUs at $9.99.</div>
+
+  <h4 style="margin-top:26px;">Action 3 — Flavor Bulk Indica 800pk: $72.00 → $83.20 (1 ASIN)</h4>
+  <div class="rule"></div>
+  <table>
+    <thead><tr><th>SKU</th><th>Description</th><th class="r">COGS/unit</th><th class="r">Fees at $72</th><th class="r">Fees at $83.20</th><th class="r">Net at $72</th><th class="r">Net at $83.20</th><th class="r">Gain/unit</th><th class="r">Gain on 14 inv</th></tr></thead>
+    <tbody>
+      <tr><td class="m">HPL-FG-20461</td><td>109mm FW 800pk Indica</td><td class="r">$28.98</td><td class="r">$18.10</td><td class="r">$19.78</td><td class="r a">$24.92</td><td class="r g">$34.44</td><td class="r g b">+$9.52</td><td class="r g">+$133</td></tr>
+    </tbody>
+  </table>
+  <div class="an">Sibling SKUs (Hybrid B0GS8WRYCX and Sativa B0GS98FLJK) are both at $83.20. Indica is the same physical product — this is a data-entry pricing error. Reprice to $83.20 immediately.</div>
+
+  <h4 style="margin-top:26px;">Action 4 — Unflavor 50-pack: $11.99 → $13.99 (8 SKUs)</h4>
+  <div class="rule"></div>
+  <table>
+    <thead><tr><th>Representative SKU</th><th class="r">COGS/unit</th><th class="r">Fees at $11.99</th><th class="r">Fees at $13.99</th><th class="r">Net at $11.99</th><th class="r">Net at $13.99</th><th class="r">Gain/unit</th><th class="r">At 200 units/mo</th><th class="r">At 500 units/mo</th></tr></thead>
+    <tbody>
+      <tr><td>Organic Hemp 50pk (HPL-FG-22041)</td><td class="r">$2.08</td><td class="r">$6.03</td><td class="r">$6.33</td><td class="r">$3.88</td><td class="r g">$5.58</td><td class="r g b">+$1.70</td><td class="r g">+$340/mo</td><td class="r g">+$850/mo</td></tr>
+      <tr><td>Unrefined 50pk (HPL-FG-22079)</td><td class="r">$2.04</td><td class="r">$6.03</td><td class="r">$6.33</td><td class="r">$3.92</td><td class="r g">$5.62</td><td class="r g b">+$1.70</td><td class="r g">+$340/mo</td><td class="r g">+$850/mo</td></tr>
+      <tr><td>French White 50pk (HPL-FG-22047)</td><td class="r">$2.02</td><td class="r">$6.03</td><td class="r">$6.33</td><td class="r">$3.94</td><td class="r g">$5.64</td><td class="r g b">+$1.70</td><td class="r g">+$340/mo</td><td class="r g">+$850/mo</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:12px;color:var(--ash);">At $13.99: referral fee increases by $0.30 (15% × $2.00). The $2.00 price increase minus $0.30 fee increase = $1.70 net gain per unit. Brown Hemp variants (HPL-FG-23013, 23012, 20983) are already at $14.99 — hold their price.</p>
+
+  <h4 style="margin-top:26px;">Action 5 — Assorted Cones Box: $6.50 → $8.99 (1 ASIN)</h4>
+  <div class="rule"></div>
+  <table>
+    <thead><tr><th>SKU</th><th class="r">COGS/unit</th><th class="r">Fees at $6.50</th><th class="r">Fees at $8.99</th><th class="r">Net at $6.50</th><th class="r">Net at $8.99</th><th class="r">Gain/unit</th><th class="r">On 123 inv</th></tr></thead>
+    <tbody>
+      <tr><td class="m">HPL-FG-20449-</td><td class="r">$1.10</td><td class="r">$3.90</td><td class="r">$4.26</td><td class="r a">$1.50</td><td class="r g">$3.63</td><td class="r g b">+$2.13</td><td class="r g">+$262</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout" style="margin-top:24px;">
+    <p><strong>Total repricing impact — summary at current minimal volumes:</strong> All five actions together recover $4.29–$4.36/unit on the 70mm OOS SKUs when restocked, add $9.52/unit on Flavor Indica 800pk, add $1.70/unit across the 8 repriced 50-packs, and add $2.13/unit on the Assorted Box. These are per-unit P&L improvements that compound with every additional unit sold.</p>
+  </div>
+</section>
+
+<!-- ═══════════ 05 — BREAK-EVEN ═══════════ -->
+<section class="slide">
+  <div class="slide-num">05</div>
+  <div class="section-hdr">
+    <div class="section-num">05</div>
+    <div>
+      <div class="eyebrow">Break-Even Analysis — Per Unit</div>
+      <h2 class="title">Units needed to cover <em>$2,040/month fixed costs.</em></h2>
+    </div>
+  </div>
+  <p class="lead">Fixed monthly costs: $2,000 external marketing + $39.99 Amazon subscription = $2,040. Break-even = $2,040 ÷ net per unit. Uses actual per-unit net from the tables above.</p>
+
+  <table style="margin-top:28px;">
+    <thead>
+      <tr><th>SKU / Family</th><th class="r">Price</th><th class="r">COGS/unit</th><th class="r">Total Fees</th><th class="r">Net/unit</th><th class="r">Units to B/E</th><th class="r">Gross Rev at B/E</th><th>Feasibility</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Glass Tip any SKU</strong></td><td class="r">$120.00</td><td class="r">$20.86</td><td class="r">$24.69</td><td class="r g">$74.45</td><td class="r g b">28</td><td class="r g">$3,360</td><td><span class="pill pill-green">Achievable at low volume</span></td></tr>
+      <tr><td>HPL-FG-20178 (Brown Hemp 900pk)</td><td class="r">$162.90</td><td class="r">$50.70</td><td class="r">$31.74</td><td class="r g">$80.46</td><td class="r g b">26</td><td class="r g">$4,235</td><td><span class="pill pill-green">Achievable Month 1</span></td></tr>
+      <tr><td>HPL-FG-20821 / 20139 (Brown Hemp 800pk)</td><td class="r">$144.80</td><td class="r">$45.07</td><td class="r">$29.02</td><td class="r g">$70.71</td><td class="r g b">29</td><td class="r g">$4,199</td><td><span class="pill pill-green">Achievable Month 1</span></td></tr>
+      <tr><td>Flavor Big Pack 900pk (HPL-FG-20157/56/58)</td><td class="r">$93.60</td><td class="r">$32.60</td><td class="r">$21.34</td><td class="r g">$39.66</td><td class="r b">52</td><td class="r">$4,867</td><td><span class="pill pill-amber">Month 2–3</span></td></tr>
+      <tr><td>Flavor Big Pack 800pk (HPL-FG-20462/60)</td><td class="r">$83.20</td><td class="r">$28.98</td><td class="r">$19.78</td><td class="r g">$34.44</td><td class="r b">60</td><td class="r">$4,992</td><td><span class="pill pill-amber">Month 3</span></td></tr>
+      <tr><td>Unflavor Bulk $81 900pk (avg)</td><td class="r">$81.00</td><td class="r">$32.99 avg</td><td class="r">$19.45</td><td class="r">$28.57 avg</td><td class="r b">72</td><td class="r">$5,832</td><td><span class="pill pill-amber">Month 3–4</span></td></tr>
+      <tr><td>Unflavor Bulk $72 800pk (avg)</td><td class="r">$72.00</td><td class="r">$29.30 avg</td><td class="r">$18.10</td><td class="r">$24.57 avg</td><td class="r b">84</td><td class="r">$6,048</td><td><span class="pill pill-amber">Month 4</span></td></tr>
+      <tr><td>50-pack at $13.99 post-reprice (avg)</td><td class="r">$13.99</td><td class="r">$2.18 avg</td><td class="r">$6.33</td><td class="r">$5.48 avg</td><td class="r b">373</td><td class="r">$5,218</td><td><span class="pill pill-amber">Month 4–5 at volume</span></td></tr>
+      <tr><td>50-pack at $11.99 current (avg)</td><td class="r">$11.99</td><td class="r">$2.18 avg</td><td class="r">$6.11</td><td class="r">$3.70 avg</td><td class="r b">551</td><td class="r">$6,607</td><td><span class="pill pill-red">High volume needed</span></td></tr>
+    </tbody>
+  </table>
+
+  <h4 style="margin-top:28px;">Visual</h4>
+  <div class="rule"></div>
+  <div class="bar-row"><div class="bar-label">Brown Hemp Bulk 900</div><div class="bar-track"><div class="bar-fill g" style="width:4.7%"></div></div><div class="bar-amount">26 units</div></div>
+  <div class="bar-row"><div class="bar-label">Glass Tip</div><div class="bar-track"><div class="bar-fill g" style="width:5.1%"></div></div><div class="bar-amount">28 units</div></div>
+  <div class="bar-row"><div class="bar-label">Brown Hemp Bulk 800</div><div class="bar-track"><div class="bar-fill g" style="width:5.3%"></div></div><div class="bar-amount">29 units</div></div>
+  <div class="bar-row"><div class="bar-label">Flavor Bulk 900pk</div><div class="bar-track"><div class="bar-fill" style="width:9.4%"></div></div><div class="bar-amount">52 units</div></div>
+  <div class="bar-row"><div class="bar-label">Flavor Bulk 800pk</div><div class="bar-track"><div class="bar-fill" style="width:10.9%"></div></div><div class="bar-amount">60 units</div></div>
+  <div class="bar-row"><div class="bar-label">Unflavor Bulk $72</div><div class="bar-track"><div class="bar-fill a" style="width:15.3%"></div></div><div class="bar-amount">84 units</div></div>
+  <div class="bar-row"><div class="bar-label">50pk @ $13.99</div><div class="bar-track" style="overflow:hidden;"><div class="bar-fill" style="width:67.8%"></div></div><div class="bar-amount">373 units</div></div>
+  <div class="bar-row"><div class="bar-label">50pk @ $11.99</div><div class="bar-track" style="overflow:hidden;"><div class="bar-fill r" style="width:100%"></div></div><div class="bar-amount">551 units</div></div>
+
+  <div class="callout" style="margin-top:22px;">
+    <p><strong>The key point:</strong> the brand covers all fixed operating costs from 26–28 Glass Tip or Brown Hemp Bulk units sold per month. The 50-pack consumer range builds over 3–5 months and should not be treated as the Month 1 revenue vehicle.</p>
+  </div>
+</section>
+
+<!-- ═══════════ 06 — PROJECTIONS (AGGREGATE) ═══════════ -->
+<section class="slide">
+  <div class="slide-num">06</div>
+  <div class="section-hdr">
+    <div class="section-num">06</div>
+    <div>
+      <div class="eyebrow">Revenue Projections — Family-Level Weighted Averages</div>
+      <h2 class="title">Months 1–5. <em>Units × avg net margin per family.</em></h2>
+    </div>
+  </div>
+  <p class="lead">SKU-level margins vary within each family (shown in Slide 03). For projections, we use the weighted average net per unit per family — labelled clearly. The underlying per-unit economics are in Slide 03 and do not change here.</p>
+
+  <h4 style="margin-top:28px;">Weighted average net per unit — by family (used in projections only)</h4>
+  <div class="rule"></div>
+  <table>
+    <thead><tr><th>Family</th><th class="r">Avg Price</th><th class="r">Avg COGS/unit</th><th class="r">Avg Total Fees</th><th class="r">Avg Net/unit</th><th class="r">Avg Margin</th><th class="r">SKUs</th><th class="r">Total Inv</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Glass Tip</strong></td><td class="r">$120.00</td><td class="r">$20.86</td><td class="r">$24.69</td><td class="r g">$74.45</td><td class="r g">62.0%</td><td class="r">8</td><td class="r">120</td></tr>
+      <tr><td><strong>Unflavor Bulk (Brown Hemp)</strong></td><td class="r">$144.17 avg</td><td class="r">$46.95</td><td class="r">$29.93</td><td class="r g">$67.29</td><td class="r g">48.9%</td><td class="r">3</td><td class="r">56</td></tr>
+      <tr><td><strong>Flavor Big Pack (900pk)</strong></td><td class="r">$93.60</td><td class="r">$32.60</td><td class="r">$21.34</td><td class="r g">$39.66</td><td class="r g">42.4%</td><td class="r">3</td><td class="r">30</td></tr>
+      <tr><td><strong>Flavor Big Pack (800pk)</strong></td><td class="r">$79.47 avg</td><td class="r">$28.98</td><td class="r">$18.66</td><td class="r g">$31.84</td><td class="r g">39.1%</td><td class="r">3</td><td class="r">43</td></tr>
+      <tr><td>Unflavor Bulk (Standard $72–$81)</td><td class="r">$78.33 avg</td><td class="r">$30.78</td><td class="r">$18.78</td><td class="r">$28.77</td><td class="r">35.4%</td><td class="r">9</td><td class="r">133</td></tr>
+      <tr><td>Unflavor 50pk Brown Hemp ($14.99)</td><td class="r">$14.99</td><td class="r">$3.06</td><td class="r">$6.56</td><td class="r">$5.38</td><td class="r">35.9%</td><td class="r">3</td><td class="r">237</td></tr>
+      <tr><td>Unflavor 50pk standard ($11.99 → $13.99)</td><td class="r">$13.99</td><td class="r">$2.04 avg</td><td class="r">$6.33</td><td class="r">$5.62</td><td class="r">40.2%</td><td class="r">9</td><td class="r">624</td></tr>
+      <tr><td>Assorted Box</td><td class="r">$8.99 avg</td><td class="r">$0.65</td><td class="r">$4.32</td><td class="r">$4.02</td><td class="r">37.4%</td><td class="r">2</td><td class="r">315</td></tr>
+    </tbody>
+  </table>
+
+  <h4 style="margin-top:28px;">Monthly projection — unit volumes and net revenue (Months 1–5)</h4>
+  <div class="rule"></div>
+  <table>
+    <thead>
+      <tr>
+        <th>Month</th>
+        <th>Milestones</th>
+        <th class="r">Low<br/><span style="font-size:9px;font-weight:400;">Net Rev.</span></th>
+        <th class="r">Expected<br/><span style="font-size:9px;font-weight:400;">Net Rev.</span></th>
+        <th class="r">Stretch<br/><span style="font-size:9px;font-weight:400;">Net Rev.</span></th>
+        <th class="r">Mktg<br/>Spend</th>
+        <th class="r">Expected<br/>Net P&L</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1</strong></td>
+        <td>All repricing live. Vine enrolled (60 units across 2 remaining parents). Organic rank: zero. Vine units ship to reviewers this month — no organic sales from Vine yet, only product distribution.</td>
+        <td class="r">$570</td><td class="r">$1,420</td><td class="r">$2,350</td>
+        <td class="r">$2,040</td><td class="r rd">−$620</td>
+      </tr>
+      <tr>
+        <td><strong>2</strong></td>
+        <td>15–25 Vine reviews live. 50-packs indexed on 10+ long-tail keywords. First organic sales beginning on reviewed SKUs. CVR starts lifting from ~2% toward 4% on Glass Tip and Flavor Bulk.</td>
+        <td class="r">$990</td><td class="r">$2,980</td><td class="r">$4,900</td>
+        <td class="r">$2,040</td><td class="r rd">−$1,060 to +$940</td>
+      </tr>
+      <tr>
+        <td><strong>3</strong></td>
+        <td>50–70 Vine reviews across parents. S&S baseline forming (10–20 recurring units/mo). CVR on reviewed SKUs improving toward 5–6%. Creator content starting to drive external sessions.</td>
+        <td class="r">$1,780</td><td class="r">$5,200</td><td class="r">$8,050</td>
+        <td class="r">$2,040</td><td class="r a">−$260 to +$3,160</td>
+      </tr>
+      <tr>
+        <td><strong>4</strong></td>
+        <td>Long-tail organic rank established for 15+ target keywords. S&S at 25–40 recurring units/mo. Creator placements compounding — trailing traffic from Month 2–3 content still converting.</td>
+        <td class="r">$2,780</td><td class="r">$7,900</td><td class="r">$13,100</td>
+        <td class="r">$2,040</td><td class="r g">+$740 to +$5,860</td>
+      </tr>
+      <tr class="hi">
+        <td><strong>5</strong></td>
+        <td>S&S recurring $800+/mo. 50-pack volume building from organic rank. Coupon stacking active. Vine review base fully established — organic review rate now primary driver.</td>
+        <td class="r">$3,920</td><td class="r">$11,400</td><td class="r">$18,100</td>
+        <td class="r">$2,040</td><td class="r g">+$1,880 to +$9,360</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <div class="callout green" style="margin-top:16px;">
+    <p><strong>Vine units vs organic sales — what counts as what:</strong> The 60 Vine units enrolled across the two remaining parents are sent to reviewers at no charge to them. These do <em>not</em> appear as revenue — they are a cost (the $400 enrollment fee + product cost). They do not count toward the revenue projections above. What they do is produce 50–80 reviews by end of Month 2, which lifts CVR from ~2% toward 5–6% on reviewed SKUs. In practical terms: if 100 sessions/month visit a Glass Tip listing with 0 reviews (CVR ~2%), that generates ~2 sales. With 15+ reviews (CVR ~5%), the same 100 sessions generate ~5 sales — a 2.5× revenue multiplier from the same traffic. This is the mechanism behind the Month 2–3 revenue step-up in the projection table above.</p>
+  </div>
+  <div class="callout" style="margin-top:20px;">
+    <p><strong>How these numbers are built:</strong> Low scenario assumes ~2 Glass Tip + 2 Brown Hemp Bulk + 3 Flavor Bulk + 4 Unflavor Bulk + 30 repriced 50-pack units in Month 1, growing slowly each month. Expected adds creator content converting to organic sessions. Stretch adds one viral creator placement. Per-unit net figures come directly from the weighted averages in the table above — not from estimates. The Month 1 loss in the Expected scenario is solely the $2,040 fixed cost before revenue scales up; all variable costs are already covered by the per-unit margin.</p>
+  </div>
+  <p class="fn">Projections use weighted average net per unit per family as shown in the table above. Individual SKU economics remain as shown in Slide 03. Re-forecast at end of Month 3 with actual units sold, CVR, and channel attribution data. $30K–$50K MRR target: Expected scenario Month 11–13, Stretch scenario Month 9–10.</p>
+</section>
+
+<!-- ═══════════ 07 — INVENTORY & URGENT FLAGS ═══════════ -->
+<section class="slide">
+  <div class="slide-num">07</div>
+  <div class="section-hdr">
+    <div class="section-num">07</div>
+    <div>
+      <div class="eyebrow">Inventory Health</div>
+      <h2 class="title">What to restock. <em>What to reprice first.</em></h2>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div>
+      <h4>⚠️ Low stock — will need restocking soon</h4>
+      <div class="rule"></div>
+      <table>
+        <thead><tr><th>SKU</th><th>Description</th><th class="r">Net/unit</th><th class="r">Avail</th><th class="r">Reserved</th></tr></thead>
+        <tbody>
+          <tr><td class="m">HPL-FG-20158</td><td>Flavor 84mm Hybrid 900pk</td><td class="r g">$39.66</td><td class="r rd">8</td><td class="r">12</td></tr>
+          <tr><td class="m">HPL-FG-20156</td><td>Flavor 84mm Sativa 900pk</td><td class="r g">$39.66</td><td class="r rd">8</td><td class="r">12</td></tr>
+          <tr><td class="m">HPL-FG-20119</td><td>Unflavor Bulk 98mm Organic 800pk</td><td class="r">$24.04</td><td class="r rd">4</td><td class="r">12</td></tr>
+          <tr><td class="m">HPL-FG-20086</td><td>Unflavor Bulk 109mm Organic 800pk</td><td class="r">$24.04</td><td class="r rd">9</td><td class="r">0</td></tr>
+          <tr><td class="m">HPL-FG-20124</td><td>Unflavor Bulk 84mm FW 900pk</td><td class="r">$29.00</td><td class="r a">13</td><td class="r">6</td></tr>
+          <tr><td class="m">HPL-FG-20125</td><td>Unflavor Bulk 84mm Unrefined 900pk</td><td class="r">$28.71</td><td class="r a">14</td><td class="r">6</td></tr>
+          <tr><td class="m">HPL-FG-20080</td><td>Unflavor Bulk 109mm FW 800pk</td><td class="r">$24.97</td><td class="r a">14</td><td class="r">6</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h4>🔴 OOS — reprice BEFORE restocking</h4>
+      <div class="rule"></div>
+      <table>
+        <thead><tr><th>SKU</th><th>Current price</th><th class="r">Net/unit now</th><th>Must become</th><th class="r">Net after</th></tr></thead>
+        <tbody>
+          <tr><td class="m">HPL-FG-22076</td><td class="rd">$4.50</td><td class="r rd">−$1.26</td><td>$9.99</td><td class="r g">+$3.03</td></tr>
+          <tr><td class="m">HPL-FG-22077</td><td class="rd">$4.50</td><td class="r rd">−$1.28</td><td>$9.99</td><td class="r g">+$3.08</td></tr>
+          <tr><td class="m">HPL-FG-22078</td><td class="rd">$4.50</td><td class="r rd">−$1.20</td><td>$9.99</td><td class="r g">+$3.09</td></tr>
+          <tr><td class="m">HPL-FG-23014</td><td class="a">$9.05</td><td class="r a">$2.31</td><td>$9.99</td><td class="r a">$3.11</td></tr>
+        </tbody>
+      </table>
+      <h4 style="margin-top:20px;">🟢 Adequately stocked</h4>
+      <div class="rule"></div>
+      <table>
+        <thead><tr><th>Group</th><th class="r">Total units</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>All Glass Tip (8 SKUs)</td><td class="r">120</td><td><span class="pill pill-green">Monitor monthly</span></td></tr>
+          <tr><td>Unflavor 50pk (12 SKUs)</td><td class="r">861</td><td><span class="pill pill-ghost">Overstocked — no reorder</span></td></tr>
+          <tr><td>Assorted Box (2 SKUs)</td><td class="r">315</td><td><span class="pill pill-green">Adequate</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 08 — STRATEGY & EXECUTION ═══════════ -->
+<section class="slide">
+  <div class="slide-num">08</div>
+  <div class="section-hdr">
+    <div class="section-num">08</div>
+    <div>
+      <div class="eyebrow">Growth Strategy &amp; 90-Day Execution</div>
+      <h2 class="title">High-margin families first. <em>Consumer 50-pack builds behind.</em></h2>
+    </div>
+  </div>
+  <p class="lead">The margin structure points clearly to the Glass Tip and Bulk families as the financial engine (41–62% margins). The 50-pack at 30–36% is a volume and visibility channel. Strategy is sequenced to establish sales on high-margin SKUs first, then scale the 50-pack range as organic rank and reviews build.</p>
+
+  <div class="grid-2" style="margin-top:28px;">
+    <div>
+      <h4>Marketing budget connected to margins</h4>
+      <div class="rule"></div>
+      <table>
+        <thead><tr><th>Channel</th><th class="r">$/mo</th><th>SKU target</th><th>P&L link</th></tr></thead>
+        <tbody>
+          <tr><td>Amazon Business tiers + S&S</td><td class="r">$0</td><td>All bulk</td><td>S&S at 5% = sticky reorders. 20 recurring units × $28 avg net = $560/mo recurring</td></tr>
+          <tr><td>Vine (remaining 2 parents)</td><td class="r">$400 one-time</td><td>Flavor + Unflavor Bulk</td><td>80–100 reviews → CVR 2%→6% → more revenue per session</td></tr>
+          <tr><td>Amazon coupons (10%)</td><td class="r">~$120 redemption</td><td>50-pack range</td><td>At $13.99 −10% coupon ($12.59): net ~$4.18. Still profitable. Builds rank.</td></tr>
+          <tr><td>Professional reviewer program</td><td class="r">$600–800</td><td>Glass Tip + Bulk</td><td>Amazon Attribution earns ~10% Brand Referral Bonus on attributed sales</td></tr>
+          <tr class="tr"><td colspan="2">Total</td><td colspan="2">~$1,520–$1,720/mo · within $2,000 budget · remainder held in reserve for S&S promotions and coupon redemption costs</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h4>90-day execution priorities</h4>
+      <div class="rule"></div>
+      <div class="tl">
+        <div class="tl-item">
+          <div class="tl-week">Week 1</div>
+          <ul style="font-size:13px;">
+            <li>Reprice all 5 flagged actions in Seller Central</li>
+            <li>Enroll B0H1DMD8DH + B0H2BPGVRK in Vine ($400)</li>
+            <li>Enable S&S + Amazon Business tiers on all bulk SKUs</li>
+            <li>HPL-FG-20158 + HPL-FG-20156 (Flavor 84mm 900pk) — 8 units each available; plan replenishment before stock clears</li>
+            <li>Activate Request-a-Review automation on all 44 SKUs</li>
+          </ul>
+        </div>
+        <div class="tl-item">
+          <div class="tl-week">Week 2</div>
+          <ul style="font-size:13px;">
+            <li>Update bulk SKU listing bullets: add cost-per-cone, pack value messaging, and wholesale-relevant copy</li>
+            <li>10% coupon on top 6 repriced 50-pack SKUs</li>
+          </ul>
+        </div>
+        <div class="tl-item">
+          <div class="tl-week">Weeks 3–8</div>
+          <ul style="font-size:13px;">
+            <li>First 4–6 trade reviewer sample packs shipped</li>
+            <li>Vine reviews landing (15–25 by end of Week 4)</li>
+            <li>Reorder HPL-FG-20119 (Unflavor Bulk 98mm Organic — 4 units)</li>
+            <li>Monitor CVR weekly: should move from 2% toward 4–5% on reviewed SKUs</li>
+          </ul>
+        </div>
+        <div class="tl-item">
+          <div class="tl-week">Week 9–13 (Month 3 checkpoint)</div>
+          <ul style="font-size:13px;">
+            <li>60–80 total Vine reviews live</li>
+            <li>Re-forecast projections with actual units sold, CVR, and channel attribution data</li>
+            <li>Scale marketing to $2,500/mo if Expected scenario on track</li>
+            <li>Review Glass Tip reorder timing (15 per SKU × 8 = 120 total — will need replenishment)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 09 — DECISIONS & REPORTING ═══════════ -->
+<section class="slide">
+  <div class="slide-num">09</div>
+  <div class="section-hdr">
+    <div class="section-num">09</div>
+    <div>
+      <div class="eyebrow">Board Decisions & Reporting</div>
+      <h2 class="title">What the board decides. <em>What we report weekly.</em></h2>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <h4>Decision points</h4>
+      <div class="rule"></div>
+      <table>
+        <thead><tr><th>Decision</th><th>Recommendation</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Reprice all 5 flagged actions</strong></td><td><span class="pill pill-green">Yes — this week</span></td></tr>
+          <tr><td><strong>Reorder Flavor 84mm 900pk Hybrid + Sativa (8 units each)</strong></td><td><span class="pill pill-red">Urgent</span></td></tr>
+          <tr><td><strong>Vine remaining 2 parents ($400)</strong></td><td><span class="pill pill-green">Yes — Week 1</span></td></tr>
+          <tr><td><strong>External marketing budget</strong></td><td>$2,000/mo (Expected) or $1,000/mo Month 1 only to reduce early loss</td></tr>
+          <tr><td><strong>70mm OOS — restock?</strong></td><td>Only after repricing to $9.99. Monitor organic demand before committing inventory</td></tr>
+          <tr><td><strong>Month 3 re-forecast</strong></td><td><span class="pill pill-green">Agreed — data-driven</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h4>Weekly reporting metrics</h4>
+      <div class="rule"></div>
+      <table>
+        <thead><tr><th>Metric</th><th>Target</th></tr></thead>
+        <tbody>
+          <tr><td>Units sold by SKU (not family — individual SKU)</td><td>Track vs plan</td></tr>
+          <tr><td>Net revenue per SKU (units × net/unit from Slide 03)</td><td>Within 20% of projection</td></tr>
+          <tr><td>Gross margin % per family vs plan</td><td>No material decline</td></tr>
+          <tr><td>Review count per parent ASIN</td><td>+8–12/week during Vine phase</td></tr>
+          <tr><td>CVR per SKU group</td><td>&gt;4% by Month 3</td></tr>
+          <tr><td>S&S active recurring units</td><td>+5/week after Month 2</td></tr>
+          <tr><td>Inventory days-of-cover on Tier 1 SKUs</td><td>&gt;45 days always</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CLOSING ═══════════ -->
+<section class="slide" style="padding-top:80px;">
+  <div class="slide-num">10</div>
+  <div style="max-width:820px;">
+   
+  <div class="ornament" style="margin-top:64px;"><div class="line"></div><span class="mark">· · ·</span><div class="line"></div></div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:44px;">
+    <div>
+      <div style="font-size:10px;color:var(--ash);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;">Prepared by</div>
+      <div style="font-size:14px;font-weight:600;">AMZ One Step</div>
+    </div>
+    <div style="text-align:right;">
+      <div style="font-size:10px;color:var(--ash);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;">Data sources</div>
+      <div style="font-size:12px;color:var(--ash);">Amazon_SKU_COGS.xlsx · amazon_costs_and_all_eshan.csv · Seller Central live · May 2026</div>
+    </div>
+  </div>
+</section>
+
+</div>
+</body>
+</html>
